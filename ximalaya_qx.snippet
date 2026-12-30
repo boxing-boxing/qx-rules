@@ -1,0 +1,54 @@
+# 喜马拉雅去广告 QX 版
+# 由 Loon 插件「喜马拉雅去广告」(可莉, hub.kelee.one, 2026-10-02 版) 转换, 仅供个人使用
+# 移除开屏广告、播放器广告、各类推荐内容，精简频道和我的页面
+
+hostname = gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com, live.ximalaya.com, livewsa.ximalaya.com, adse.ximalaya.com, adsehera.ximalaya.com, adse.wsa.ximalaya.com, adbehavior.ximalaya.com, adbehavior.wsa.ximalaya.com
+
+# 广告域名整体拦截 (原插件 [Rule] REJECT, 改走重写以避开分流规则顺序)
+^https:\/\/(adse|adsehera|adbehavior)\.ximalaya\.com\/ url reject-dict
+^https:\/\/(adse|adbehavior)\.wsa\.ximalaya\.com\/ url reject-dict
+
+# 搜索填充词、推荐搜索
+^https:\/\/(search|searchwsa)\.ximalaya\.com\/hub\/(guideWord|hotWord)V\d\/ url reject-dict
+
+# 首页推荐卡片
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-feed\/v\d\/mix\/ url script-response-body https://raw.githubusercontent.com/boxing-boxing/qx-rules/main/ximalaya_qx.js
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-feed\/v\d\/scene\/listen\/refresh\? url reject-dict
+
+# 首页右上角红包
+^https:\/\/(m|mwsa)\.ximalaya\.com\/x-web-activity\/signIn\/getHomePageSignInInfo\/ url reject-dict
+
+# 首页精简频道分类
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-category\/customCategories\/ url script-response-body https://raw.githubusercontent.com/boxing-boxing/qx-rules/main/ximalaya_qx.js
+
+# 全局广告
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/football-portal\/diff2\/batch\? url script-response-body https://raw.githubusercontent.com/boxing-boxing/qx-rules/main/ximalaya_qx.js
+
+# 订阅精简类别
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/nexus-web\/v\d\/tabs\/customTabs\? url script-response-body https://raw.githubusercontent.com/boxing-boxing/qx-rules/main/ximalaya_qx.js
+
+# 订阅推荐 / 追更推荐 / 关注精选推荐
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/subscribe\/v\d\/subscribe\/tagAlbumList$ url reject-dict
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/track-feed\/v\d\/chase\/recommend\/ url reject-dict
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/social-web\/follow-stream\/category\/\d+$ url reject-dict
+
+# 圈子推荐
+^https:\/\/(m|mwsa)\.ximalaya\.com\/community\/square\/v\d\/stream\? url script-response-body https://raw.githubusercontent.com/boxing-boxing/qx-rules/main/ximalaya_qx.js
+
+# 播放器提示语 / 推荐 / 推广
+^https:\/\/mobwsa\.ximalaya\.com\/mobile-playpage\/playpage\/tabs\/v2\/ url script-response-body https://raw.githubusercontent.com/boxing-boxing/qx-rules/main/ximalaya_qx.js
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-playpage\/playpage\/recommendContentV\d\/ url reject-dict
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-playpage\/playpage\/recommend\/resource\/allocation\/ url reject-dict
+
+# 弹窗 / 皮肤配置
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/firework-portal\/v\d+\/sync\? url reject-dict
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/business-sale-promotion-guide-mobile-web\/popup\/ url reject-dict
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/app-skin-service\/skin\/setting\/info\/ url reject-dict
+
+# 我的页面: 免费听图标 + 服务模块精简
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/homePage\/ url script-response-body https://raw.githubusercontent.com/boxing-boxing/qx-rules/main/ximalaya_qx.js
+
+# 我的页面直播提醒气泡 / 本地感兴趣 / 已购推荐
+^https:\/\/(live|livewsa)\.ximalaya\.com\/lamia\/v1\/subscribe\/status$ url reject-dict
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/subscribe\/v\d\/subscribe\/recommend\? url reject-dict
+^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/purchased\/recommend\/ url reject-dict

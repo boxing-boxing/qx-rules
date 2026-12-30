@@ -1,0 +1,6 @@
+# 喜马拉雅广告域名 QX 分流版, 由 Loon 插件「喜马拉雅去广告」[Rule] 转换
+host, adse.ximalaya.com, reject
+host, adsehera.ximalaya.com, reject
+host, adse.wsa.ximalaya.com, reject
+host, adbehavior.ximalaya.com, reject
+host, adbehavior.wsa.ximalaya.com, reject
